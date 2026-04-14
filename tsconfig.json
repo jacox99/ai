@@ -13,7 +13,7 @@
     { "path": "packages/bytedance" },
     { "path": "packages/cerebras" },
     { "path": "packages/codemod" },
-    { "path": "packages/codeagent" },
+    { "path": "packages/codemeta" },
     { "path": "packages/cohere" },
     { "path": "packages/deepgram" },
     { "path": "packages/deepinfra" },

@@ -1,10 +1,10 @@
 import { AISDKError } from '@ai-sdk/provider';
 
-const name = 'AI_CodeagentRateLimitError';
+const name = 'AI_CodeMetaRateLimitError';
 const marker = `vercel.ai.error.${name}`;
 const symbol = Symbol.for(marker);
 
-export class CodeagentRateLimitError extends AISDKError {
+export class CodeMetaRateLimitError extends AISDKError {
   private readonly [symbol] = true;
 
   constructor() {
@@ -15,7 +15,7 @@ export class CodeagentRateLimitError extends AISDKError {
     });
   }
 
-  static isInstance(error: unknown): error is CodeagentRateLimitError {
+  static isInstance(error: unknown): error is CodeMetaRateLimitError {
     return AISDKError.hasMarker(error, marker);
   }
 }

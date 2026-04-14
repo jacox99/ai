@@ -1,14 +1,14 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { CodeagentAuthManager } from './auth-manager';
-import { CodeagentRateLimitError } from './codeagent-error';
+import { CodeMetaAuthManager } from './auth-manager';
+import { CodeMetaRateLimitError } from './codemeta-error';
 
-describe('CodeagentAuthManager', () => {
-  let manager: CodeagentAuthManager;
+describe('CodeMetaAuthManager', () => {
+  let manager: CodeMetaAuthManager;
   let mockFetch: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
     mockFetch = vi.fn();
-    manager = new CodeagentAuthManager({
+    manager = new CodeMetaAuthManager({
       authorizerURL: 'https://auth.example.com/token',
       username: 'testuser',
       password: 'testpass',
@@ -99,7 +99,7 @@ describe('CodeagentAuthManager', () => {
       vi.useFakeTimers();
       const customTTL = 1000;
 
-      const customManager = new CodeagentAuthManager({
+      const customManager = new CodeMetaAuthManager({
         authorizerURL: 'https://auth.example.com/token',
         username: 'testuser',
         password: 'testpass',
@@ -140,7 +140,7 @@ describe('CodeagentAuthManager', () => {
   });
 
   describe('rate limiting', () => {
-    it('should throw CodeagentRateLimitError after 10 calls within a minute', async () => {
+    it('should throw CodeMetaRateLimitError after 10 calls within a minute', async () => {
       mockFetch.mockResolvedValue({
         ok: true,
         json: () => Promise.resolve({ Tokens: { authToken: 'token' } }),
@@ -153,7 +153,7 @@ describe('CodeagentAuthManager', () => {
       }
 
       // 11th call should throw
-      await expect(manager.getToken()).rejects.toThrow(CodeagentRateLimitError);
+      await expect(manager.getToken()).rejects.toThrow(CodeMetaRateLimitError);
     });
 
     it('should allow calls again after the rate limit window passes', async () => {
@@ -168,7 +168,7 @@ describe('CodeagentAuthManager', () => {
         manager.invalidateToken();
       }
 
-      await expect(manager.getToken()).rejects.toThrow(CodeagentRateLimitError);
+      await expect(manager.getToken()).rejects.toThrow(CodeMetaRateLimitError);
 
       vi.advanceTimersByTime(60_001);
 

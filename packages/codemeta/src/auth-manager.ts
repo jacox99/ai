@@ -1,6 +1,6 @@
-import { CodeagentRateLimitError } from './codeagent-error';
+import { CodeMetaRateLimitError } from './codemeta-error';
 
-export interface CodeagentAuthManagerSettings {
+export interface CodeMetaAuthManagerSettings {
   authorizerURL: string;
   username: string;
   password: string;
@@ -8,7 +8,7 @@ export interface CodeagentAuthManagerSettings {
   fetch?: typeof globalThis.fetch;
 }
 
-export class CodeagentAuthManager {
+export class CodeMetaAuthManager {
   private readonly authorizerURL: string;
   private readonly username: string;
   private readonly password: string;
@@ -19,7 +19,7 @@ export class CodeagentAuthManager {
   private tokenExpiry = 0;
   private callTimestamps: number[] = [];
 
-  constructor(settings: CodeagentAuthManagerSettings) {
+  constructor(settings: CodeMetaAuthManagerSettings) {
     this.authorizerURL = settings.authorizerURL;
     this.username = settings.username;
     this.password = settings.password;
@@ -75,7 +75,7 @@ export class CodeagentAuthManager {
     const oneMinuteAgo = Date.now() - 60_000;
     this.callTimestamps = this.callTimestamps.filter(ts => ts > oneMinuteAgo);
     if (this.callTimestamps.length >= 10) {
-      throw new CodeagentRateLimitError();
+      throw new CodeMetaRateLimitError();
     }
   }
 }

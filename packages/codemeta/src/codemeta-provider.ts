@@ -4,9 +4,9 @@ import {
   OpenAICompatibleProviderSettings,
 } from '@ai-sdk/openai-compatible';
 import { FetchFunction } from '@ai-sdk/provider-utils';
-import { CodeagentAuthManager } from './auth-manager';
+import { CodeMetaAuthManager } from './auth-manager';
 
-export interface CodeagentProviderSettings extends Omit<
+export interface CodeMetaProviderSettings extends Omit<
   OpenAICompatibleProviderSettings,
   'apiKey' | 'name'
 > {
@@ -37,7 +37,7 @@ export interface CodeagentProviderSettings extends Omit<
   tokenCacheTTL?: number;
 }
 
-export type CodeagentProvider<
+export type CodeMetaProvider<
   CHAT_MODEL_IDS extends string = string,
   COMPLETION_MODEL_IDS extends string = string,
   EMBEDDING_MODEL_IDS extends string = string,
@@ -50,25 +50,25 @@ export type CodeagentProvider<
 >;
 
 /**
- * Create a Codeagent provider instance.
+ * Create a CodeMeta provider instance.
  *
  * The provider wraps an OpenAI-compatible API with custom
  * username/password token authentication.
  */
-export function createCodeagent<
+export function createCodeMeta<
   CHAT_MODEL_IDS extends string = string,
   COMPLETION_MODEL_IDS extends string = string,
   EMBEDDING_MODEL_IDS extends string = string,
   IMAGE_MODEL_IDS extends string = string,
 >(
-  settings: CodeagentProviderSettings,
-): CodeagentProvider<
+  settings: CodeMetaProviderSettings,
+): CodeMetaProvider<
   CHAT_MODEL_IDS,
   COMPLETION_MODEL_IDS,
   EMBEDDING_MODEL_IDS,
   IMAGE_MODEL_IDS
 > {
-  const authManager = new CodeagentAuthManager({
+  const authManager = new CodeMetaAuthManager({
     authorizerURL: settings.authorizerURL,
     username: settings.username,
     password: settings.password,
@@ -112,7 +112,7 @@ export function createCodeagent<
     IMAGE_MODEL_IDS
   >({
     ...compatSettings,
-    name: 'codeagent',
+    name: 'codemeta',
     fetch: customFetch,
   });
 }
